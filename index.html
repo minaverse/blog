@@ -255,6 +255,47 @@ footer .to-top:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Spacing: tightened ~50% then loosened ~25% per Karina 2026-12-15 */
+.wrap{width:min(1240px,100% - 30px);padding-top:13px}
+header{top:10px}
+.nav{padding:10px 15px 10px 18px;border-radius:18px}
+.hero{margin-top:15px;padding:clamp(22px,3.1vw,32px);border-radius:24px}
+.search{margin-top:18px}
+section{margin-top:18px}
+.panel{padding:clamp(22px,3.1vw,35px);border-radius:24px}
+.panel--light{padding:clamp(20px,2.8vw,30px)}
+.sec-head{margin-bottom:18px}
+.article-row{padding:20px 5px}
+.pagination{margin-top:20px}
+.about{gap:28px}
+footer{margin:22px 0 5px;padding:8px 5px 25px}
+.back-btn{margin-top:15px;padding:11px 20px;min-height:42px}
+.article{margin-top:13px;padding:35px 30px 32px;border-radius:24px}
+.byline{margin:20px 0;padding:15px 0}
+.article .cover{min-height:150px;margin-bottom:25px}
+.tags{margin-top:25px}
+.share-row{margin-top:25px;padding-top:20px}
+.related{margin-top:18px}
+@media (min-width:641px){
+  #artikel .panel--light{padding:clamp(22px,3.1vw,35px)}
+  #artikel .panel--light .sec-head{margin-bottom:18px}
+  #grid{gap:18px}
+  .card-cover{height:150px}
+  .article-card.featured .card-cover{height:220px}
+  .card-body{padding:20px 22px 22px}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 20px);padding-top:10px}
+  .hero{padding:25px 22px}
+  .panel{padding:22px 20px}
+  .panel--light{padding:20px 18px}
+  .article-row{padding:18px 3px}
+  .article{padding:28px 20px 25px}
+  .article .cover{min-height:120px}
+  .about{gap:18px}
+  footer{padding:8px 3px 22px}
+}
 </style>
 </head>
 <body>
@@ -578,7 +619,17 @@ var ARTICLES = [
 </script>
 <script>
 "use strict";
-var lang = "id", activeCat = "all", query = "", openId = null;
+var SLUGS = {
+ "zero-cost": "membangun-tools-web-tanpa-biaya-server-prinsip-zero-cost-yang-saya-pakai",
+ "capitalens": "di-balik-capitalens-ai-dashboard-keuangan-yang-berjalan-sepenuhnya-di-browser",
+ "solsafe": "solsafe-cara-saya-membuat-pemeriksa-keamanan-token-solana-yang-jujur",
+ "typescript-react": "belajar-typescript-untuk-react-hal-yang-saya-harap-tahu-lebih-awal",
+ "dca": "membaca-hasil-simulasi-dca-tanpa-tertipu-angka-akhir",
+ "catatan-data": "catatan-kerja-data-yang-rapi-mengalahkan-dashboard-yang-cantik"
+};
+function articleUrl(a){ return "artikel/" + SLUGS[a.id] + "/"; }
+function cleanUrl(a){ return "https://blog.minaverse.tech/artikel/" + SLUGS[a.id] + "/"; }
+var lang = (function(){try{return localStorage.getItem("blog-lang")==="en"?"en":"id"}catch(e){return "id"}})(), activeCat = "all", query = "", openId = null;
 var page = 1, PER_PAGE = 5;
 var shareData = null, shareFeedbackTimer = null;
 var $ = function(id){ return document.getElementById(id); };
@@ -651,20 +702,20 @@ function metaHTML(a){
     a.read + ' ' + t().minRead + '</span></span>';
 }
 function rowHTML(a){
-  return '<button type="button" class="article-row" data-open="' + a.id + '">' +
+  return '<a class="article-row" href="' + articleUrl(a) + '">' +
     '<span class="row-main">' + metaHTML(a) +
-    '<h3>' + esc(a.title[lang]) + '</h3><p>' + esc(a.excerpt[lang]) + '</p></span></button>';
+    '<h3>' + esc(a.title[lang]) + '</h3><p>' + esc(a.excerpt[lang]) + '</p></span></a>';
 }
 /* Home item: cover card on desktop, compact row on mobile (CSS switches) */
 function cardHTML(a){
   var badge = (a.featured ? t().featured + " · " : "") + t().cats[a.cat];
-  return '<button type="button" class="article-row article-card' + (a.featured ? " featured" : "") +
-    '" data-open="' + a.id + '">' +
+  return '<a class="article-row article-card' + (a.featured ? " featured" : "") +
+    '" href="' + articleUrl(a) + '">' +
     '<span class="card-cover cover">' + coverSVG(a, a.id + "c") +
     '<span class="cat-badge card-badge">' + esc(badge) + '</span></span>' +
     '<span class="row-main card-body">' + metaHTML(a) +
     '<h3>' + esc(a.title[lang]) + '</h3><p>' + esc(a.excerpt[lang]) + '</p>' +
-    '<span class="read-more">' + t().readMore + '</span></span></button>';
+    '<span class="read-more">' + t().readMore + '</span></span></a>';
 }
 
 function filtered(){
@@ -745,12 +796,7 @@ function goToPage(next){
   $("artikel").scrollIntoView({ behavior: "smooth" });
 }
 
-function bindOpeners(){
-  var els = document.querySelectorAll("[data-open]");
-  for (var i=0;i<els.length;i++){
-    els[i].onclick = function(){ openArticle(this.getAttribute("data-open")); };
-  }
-}
+function bindOpeners(){}
 
 function openArticle(id){
   var a = ARTICLES.filter(function(x){ return x.id === id; })[0];
@@ -769,7 +815,7 @@ function openArticle(id){
   $("rTags").innerHTML = a.tags.map(function(tag){
     return '<span class="tag">#' + esc(tag) + '</span>';
   }).join("");
-  var shareUrl = "https://blog.minaverse.tech/#" + a.id;
+  var shareUrl = cleanUrl(a);
   var shareTitle = a.title[lang];
   shareData = { title: shareTitle, url: shareUrl };
   $("shareWa").href = "https://wa.me/?text=" + encodeURIComponent(shareTitle + " " + shareUrl);
@@ -855,16 +901,17 @@ function applyLang(){
   if (openId) openArticle(openId);
 }
 
-$("langId").onclick = function(){ lang = "id"; applyLang(); };
-$("langEn").onclick = function(){ lang = "en"; applyLang(); };
+$("langId").onclick = function(){ lang = "id"; try{localStorage.setItem("blog-lang",lang)}catch(e){} applyLang(); };
+$("langEn").onclick = function(){ lang = "en"; try{localStorage.setItem("blog-lang",lang)}catch(e){} applyLang(); };
 
 var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>';
 var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 119.5 3.5a7 7 0 0011 11z"/></svg>';
 function applyTheme(theme){
   document.documentElement.setAttribute("data-theme", theme);
+  try{localStorage.setItem("blog-theme",theme)}catch(e){}
   $("themeBtn").innerHTML = theme === "dark" ? SUN : MOON;
 }
-applyTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+applyTheme((function(){try{return localStorage.getItem("blog-theme")}catch(e){return null}})() || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 $("themeBtn").onclick = function(){
   var cur = document.documentElement.getAttribute("data-theme");
   applyTheme(cur === "dark" ? "light" : "dark");
@@ -912,8 +959,13 @@ $("toTop").onclick = function(e){ e.preventDefault(); if (openId) { openId = nul
 
 
 applyLang();
-var startId = location.hash ? location.hash.slice(1) : "";
-if (ARTICLES.some(function(a){ return a.id === startId; })) openArticle(startId);
+function redirectHashArticle(){
+  var startId = location.hash ? location.hash.slice(1) : "";
+  var found = ARTICLES.filter(function(a){ return a.id === startId; })[0];
+  if (found) location.replace(articleUrl(found));
+}
+window.addEventListener("hashchange", redirectHashArticle);
+redirectHashArticle();
 </script>
 </body>
 </html>
