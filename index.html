@@ -501,7 +501,7 @@ var I18N = {
     prevPage:"Sebelumnya", nextPage:"Berikutnya", pageLabel:"Halaman", paginationLabel:"Navigasi halaman artikel",
     emptyTitle:"Tidak ada artikel yang cocok",
     emptyBody:"Coba kata kunci atau kategori lain.",
-    cats:{all:"Semua",teknologi:"Teknologi",proyek:"Proyek",catatan:"Catatan",tutorial:"Tutorial"}
+    cats:{all:"Semua",teknologi:"Teknologi",proyek:"Proyek",ekonomi:"Ekonomi",politik:"Politik",catatan:"Catatan",tutorial:"Tutorial"}
   },
   en: {
     navHome:"Home", navArticles:"Articles", navCategories:"Categories", navAbout:"About", navPortfolio:"Portfolio",
@@ -518,13 +518,13 @@ var I18N = {
     prevPage:"Previous", nextPage:"Next", pageLabel:"Page", paginationLabel:"Article pages",
     emptyTitle:"No matching articles",
     emptyBody:"Try another keyword or category.",
-    cats:{all:"All",teknologi:"Technology",proyek:"Projects",catatan:"Notes",tutorial:"Tutorials"}
+    cats:{all:"All",teknologi:"Technology",proyek:"Projects",ekonomi:"Economy",politik:"Politics",catatan:"Notes",tutorial:"Tutorials"}
   }
 };
 
 var ARTICLES = [
 {
-  id:"middle-class", cat:"catatan", date:"2026-12-16", read:7,
+  id:"middle-class", cat:"ekonomi", date:"2026-12-16", read:7,
   palette:["#f59e0b", "#e11d48", "#8b5cf6"], pattern:"squeeze",
   tags:["Kelas Menengah", "Middle Class", "Pajak", "Biaya Hidup", "Ekonomi Indonesia"],
   title:{id:"Terlalu Kaya untuk Dibantu, Terlalu Miskin untuk Tenang",
@@ -537,7 +537,7 @@ var ARTICLES = [
   }
 },
 {
-  id:"ruu-penyiaran-takedown", cat:"catatan", date:"2026-12-16", read:6,
+  id:"ruu-penyiaran-takedown", cat:"politik", date:"2026-12-16", read:6,
   palette:["#e11d48", "#8b5cf6", "#5b8cff"], pattern:"signal",
   tags:["RUU Penyiaran", "Komdigi", "Kebebasan Pers", "Takedown"],
   title:{id:"Negara yang Takut Sama Timeline Sendiri",
@@ -877,7 +877,7 @@ function filtered(){
 }
 
 function renderChips(){
-  var keys = ["all","teknologi","proyek","catatan","tutorial"];
+  var keys = ["all","teknologi","proyek","ekonomi","politik","catatan","tutorial"];
   $("categoryChips").innerHTML = keys.map(function(k){
     var count = k === "all" ? ARTICLES.length :
       ARTICLES.filter(function(a){ return a.cat === k; }).length;
