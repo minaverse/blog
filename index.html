@@ -303,6 +303,17 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
   .nav-tools .search{margin-top:0;width:300px;min-height:46px;padding:3px 3px 3px 16px}
   .nav-tools .search .go{min-height:38px;padding:0 16px}
 }
+
+/* Mobile thumbnail kanan sejajar judul (Opsi A) */
+@media (max-width:640px){
+  .article-row{display:grid !important;grid-template-columns:1fr 92px;gap:14px;align-items:start}
+  .card-cover{display:block !important;order:2;width:92px;height:92px;border-radius:16px;overflow:hidden;position:relative;margin-top:48px}
+  .card-badge{display:none !important}
+  .article-row .meta{flex-wrap:wrap;font-size:.72rem}
+}
+@media (min-width:460px) and (max-width:640px){
+  .card-cover{margin-top:30px}
+}
 </style>
 </head>
 <body>
