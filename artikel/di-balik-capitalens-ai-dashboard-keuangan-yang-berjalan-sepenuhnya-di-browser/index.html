@@ -422,7 +422,7 @@ var ARTICLE={"slug":"di-balik-capitalens-ai-dashboard-keuangan-yang-berjalan-sep
 var I18N={"id":{"navHome":"Beranda","navArticles":"Artikel","navCategories":"Kategori","navAbout":"Tentang","navPortfolio":"Portofolio","backToTop":"Ke atas"},"en":{"navHome":"Home","navArticles":"Articles","navCategories":"Categories","navAbout":"About","navPortfolio":"Portfolio","backToTop":"Back to top"}};
 var SUN="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4.2\"/><path d=\"M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19\"/></svg>",MOON="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.5 14.5A8.5 8.5 0 119.5 3.5a7 7 0 0011 11z\"/></svg>";
 var lang='id';
-try{lang=localStorage.getItem('blog-lang')||'id';}catch(e){}
+try{lang=localStorage.getItem('blog-lang')||'en';}catch(e){}
 if(lang!=='en')lang='id';
 function $(id){return document.getElementById(id)}
 function applyTheme(th){document.documentElement.setAttribute('data-theme',th);$('themeBtn').innerHTML=th==='dark'?SUN:MOON;try{localStorage.setItem('blog-theme',th)}catch(e){}}
