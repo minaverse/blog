@@ -714,7 +714,7 @@ var SLUGS = {
 };
 function articleUrl(a){ return "artikel/" + SLUGS[a.id] + "/"; }
 function cleanUrl(a){ return "https://blog.minaverse.tech/artikel/" + SLUGS[a.id] + "/"; }
-var lang = (function(){try{return localStorage.getItem("blog-lang")==="en"?"en":"id"}catch(e){return "id"}})(), activeCat = "all", query = "", openId = null;
+var lang = (function(){try{var v=localStorage.getItem("blog-lang");return v==="id"?"id":"en"}catch(e){return "en"}})(), activeCat = "all", query = "", openId = null;
 var page = 1, PER_PAGE = 5;
 var shareData = null, shareFeedbackTimer = null;
 var $ = function(id){ return document.getElementById(id); };
