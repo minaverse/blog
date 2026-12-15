@@ -296,6 +296,13 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
   .about{gap:18px}
   footer{padding:8px 3px 22px}
 }
+
+/* Opsi B: nav kiri + search header kanan (desktop) */
+@media (min-width:901px){
+  .menu{margin-right:auto;margin-left:28px}
+  .nav-tools .search{margin-top:0;width:300px;min-height:46px;padding:3px 3px 3px 16px}
+  .nav-tools .search .go{min-height:38px;padding:0 16px}
+}
 </style>
 </head>
 <body>
@@ -965,6 +972,14 @@ function redirectHashArticle(){
 }
 window.addEventListener("hashchange", redirectHashArticle);
 redirectHashArticle();
+
+  /* Pindah search ke header di desktop, kembali ke hero di mobile */
+  (function(){
+    var form=$("searchForm"), hero=$("beranda"), tools=document.querySelector(".nav-tools");
+    var mq=window.matchMedia("(min-width:901px)");
+    function place(){ if(mq.matches){ tools.insertBefore(form, tools.firstChild); } else { hero.appendChild(form); } }
+    place(); if(mq.addEventListener) mq.addEventListener("change", place);
+  })();
 </script>
 </body>
 </html>
