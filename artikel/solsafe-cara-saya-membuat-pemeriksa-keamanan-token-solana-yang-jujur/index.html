@@ -205,6 +205,7 @@ footer .to-top:hover{color:var(--ink)}
 .share-btn.ig{color:#d62976}.share-btn:disabled{opacity:.55;cursor:wait;transform:none}
 .share-btn svg.share-ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .share-feedback{color:var(--muted);font-size:.88rem;font-weight:700;min-height:1.2em}
+@media (max-width:640px){.share-row{flex-wrap:nowrap;gap:8px}.share-label{font-size:.9rem}.share-btn{width:40px;height:40px}.share-btn svg{width:18px;height:18px}}
 .related{margin-top:26px}
 .related h2{font-size:1.5rem;letter-spacing:-.015em;margin-bottom:14px}
 .related .article-list{margin-top:0}
@@ -336,7 +337,7 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
   footer .f-links{margin-left:0;justify-content:flex-start;gap:8px 22px}
 }
 
-/* Article layout: left column + right sidebar (non-sticky), comments + About Me below */
+/* Article layout: left column + right sidebar (non-sticky), About Me below */
 .reader-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"article aside";gap:22px;align-items:start;margin-top:13px}
 .reader-layout>article{grid-area:article;margin-top:0;min-width:0}
 .reader-layout .article .inner{max-width:none;margin:0}
@@ -373,29 +374,6 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
 .connect-main span{display:block;color:var(--faint);font-size:.8rem;font-weight:600;white-space:nowrap}
 .follow-btn{margin-left:auto;flex:none;border:1px solid var(--stroke2);background:var(--card);color:var(--ink);font-weight:700;font-size:.86rem;padding:8px 18px;border-radius:999px;transition:.2s}
 .follow-btn:hover{background:var(--dark-btn);color:var(--dark-btn-ink);border-color:transparent}
-.comments-panel{margin-top:0;min-width:0}
-.comments-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.comments-head h2{font-size:1.5rem;letter-spacing:-.015em}
-.comments-count{min-width:26px;height:24px;padding:0 8px;border-radius:999px;display:inline-grid;place-items:center;font-size:.78rem;font-weight:800;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
-.comments-note{color:var(--faint);font-size:.86rem;line-height:1.6;margin-bottom:18px}
-.comment-form{display:grid;gap:12px;margin-bottom:22px}
-.comment-form input,.comment-form textarea{width:100%;background:var(--input-bg);border:1px solid var(--line);border-radius:16px;padding:13px 16px;font:inherit;font-size:.96rem;color:var(--ink);outline:none;transition:border-color .2s;box-sizing:border-box}
-.comment-form textarea{min-height:104px;resize:vertical;line-height:1.6}
-.comment-form input:focus,.comment-form textarea:focus{border-color:var(--accent)}
-.comment-form input::placeholder,.comment-form textarea::placeholder{color:var(--faint)}
-.comment-submit{justify-self:end;background:var(--dark-btn);color:var(--dark-btn-ink);font-weight:700;padding:0 26px;border-radius:999px;font-size:.94rem;min-height:46px;border:none;cursor:pointer;transition:transform .2s}
-.comment-submit:hover{transform:translateY(-1px)}
-.comments-empty{color:var(--muted);font-size:.94rem;line-height:1.6}
-.comment-item{padding:16px 0;border-top:1px solid var(--line)}
-.comment-item:first-child{border-top:none;padding-top:2px}
-.comment-meta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-.comment-meta b{font-size:.96rem}
-.comment-meta time{color:var(--faint);font-size:.8rem;font-weight:600}
-.comment-text{color:var(--muted);line-height:1.7;white-space:pre-wrap;word-break:break-word}
-.comment-actions{display:flex;gap:8px;margin-top:10px}
-.comment-action{background:var(--card);border:1px solid var(--stroke2);color:var(--muted);font-weight:700;font-size:.82rem;padding:6px 14px;border-radius:999px;cursor:pointer;transition:.2s}
-.comment-action:hover{color:var(--ink)}
-.comment-action.liked{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
 .about-me{grid-area:about;margin-top:0;grid-template-columns:160px minmax(0,1fr);gap:32px}
 .about-me .photo{width:160px;height:160px}
 .about-me .eyebrow{margin-bottom:8px}
@@ -427,16 +405,15 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
 }
 
 
-/* Mobile/stacked order: article -> Comments -> sidebar -> About Me (no DOM duplication) */
+/* Mobile/stacked order: article -> sidebar -> About Me (no DOM duplication) */
 @media (max-width:1023px){
   #reader{display:flex;flex-direction:column;gap:22px}
   #reader>[data-lang-block],.reader-layout,.reader-tail,.reader-tail>[data-lang-block]{display:contents}
   #reader [hidden]{display:none!important}
   .back-btn{order:0;align-self:flex-start;margin-bottom:-9px}
   .reader-layout>article{order:1}
-  .comments-panel{order:2}
-  .reader-aside{order:3}
-  .about-me{order:4}
+  .reader-aside{order:2}
+  .about-me{order:3}
 }
 </style>
 <script type="application/ld+json">
@@ -570,7 +547,6 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
 </div>
  </div>
 <div class="reader-tail">
-<section class="panel glass comments-panel" aria-label="Komentar"><div class="comments-head"><h2 id="commentsTitle">Komentar</h2><span class="comments-count" id="commentsCount">0</span></div><p class="comments-note" id="commentsNote"></p><form class="comment-form" id="commentForm"><input id="commentName" type="text" maxlength="60" autocomplete="name" required><textarea id="commentText" maxlength="1000" required></textarea><button class="comment-submit" id="commentSubmit" type="submit"></button></form><div id="commentsList"></div><p class="comments-empty" id="commentsEmpty"></p></section>
 <div data-lang-block="id"><section class="panel glass about about-me"><div class="photo"><img src="/assets/avatar-linkedin.jpg" alt="Foto Sabar Riyanto"></div><div><p class="eyebrow">Tentang Saya</p><h2>Sabar Riyanto</h2><p>Pengembang web di balik minaverse. Di sini saya menulis proses di balik proyek-proyek saya.</p><div class="socials"><a href="https://github.com/minaverse" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a><a href="https://www.linkedin.com/in/sabar-r" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg></a><a href="mailto:sabarr70@gmail.com" aria-label="Email" title="Email"><svg class="mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a></div></div></section></div>
 <div data-lang-block="en" hidden><section class="panel glass about about-me"><div class="photo"><img src="/assets/avatar-linkedin.jpg" alt="Foto Sabar Riyanto"></div><div><p class="eyebrow">About Me</p><h2>Sabar Riyanto</h2><p>The web developer behind minaverse. Here I write about the process behind my projects.</p><div class="socials"><a href="https://github.com/minaverse" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a><a href="https://www.linkedin.com/in/sabar-r" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg></a><a href="mailto:sabarr70@gmail.com" aria-label="Email" title="Email"><svg class="mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a></div></div></section></div>
 </div>
@@ -597,59 +573,6 @@ try{lang=localStorage.getItem('blog-lang')||'en';}catch(e){}
 if(lang!=='en')lang='id';
 function $(id){return document.getElementById(id)}
 
-/* Local comments: stored only in this reader's browser (localStorage per slug) */
-var COMMENT_LABELS={
- id:{title:'Komentar',note:'Komentar tersimpan di perangkat ini saja dan tidak tampil untuk pembaca lain.',name:'Nama kamu',text:'Tulis komentarmu…',submit:'Kirim komentar',empty:'Belum ada komentar. Jadilah yang pertama berkomentar.',like:'Suka',liked:'Disukai',del:'Hapus'},
- en:{title:'Comments',note:'Comments are stored on this device only and are not shown to other readers.',name:'Your name',text:'Write your comment…',submit:'Post comment',empty:'No comments yet. Be the first to comment.',like:'Like',liked:'Liked',del:'Delete'}
-};
-function commentsKey(){return 'blog-comments:'+ARTICLE.slug}
-function loadComments(){
- try{var raw=localStorage.getItem(commentsKey());var arr=raw?JSON.parse(raw):[];return Array.isArray(arr)?arr:[]}catch(e){return[]}
-}
-function saveComments(arr){try{localStorage.setItem(commentsKey(),JSON.stringify(arr))}catch(e){}}
-function renderComments(){
- var L=COMMENT_LABELS[lang],comments=loadComments();
- var heading=$('commentsTitle');if(heading)heading.textContent=L.title;
- var panel=document.querySelector('.comments-panel');if(panel)panel.setAttribute('aria-label',L.title);
- var count=$('commentsCount');if(count)count.textContent=comments.length;
- var note=$('commentsNote');if(note)note.textContent=L.note;
- var nameInput=$('commentName');if(nameInput)nameInput.placeholder=L.name;
- var textInput=$('commentText');if(textInput)textInput.placeholder=L.text;
- var submit=$('commentSubmit');if(submit)submit.textContent=L.submit;
- var empty=$('commentsEmpty');if(empty){empty.textContent=L.empty;empty.hidden=comments.length>0}
- var list=$('commentsList');if(!list)return;
- list.innerHTML=comments.slice().reverse().map(function(c){
-  var when='';try{when=new Date(c.ts).toLocaleDateString(lang==='id'?'id-ID':'en-US',{day:'numeric',month:'long',year:'numeric'})}catch(e){}
-  return '<article class="comment-item"><div class="comment-meta"><b>'+escHtml(c.name)+'</b><time>'+escHtml(when)+'</time></div>'
-   +'<p class="comment-text">'+escHtml(c.text)+'</p>'
-   +'<div class="comment-actions">'
-   +'<button type="button" class="comment-action'+(c.liked?' liked':'')+'" data-comment-like="'+escHtml(c.id)+'">'+escHtml(c.liked?L.liked:L.like)+(c.likes?' · '+c.likes:'')+'</button>'
-   +'<button type="button" class="comment-action" data-comment-delete="'+escHtml(c.id)+'">'+escHtml(L.del)+'</button>'
-   +'</div></article>';
- }).join('');
- list.querySelectorAll('[data-comment-like]').forEach(function(btn){btn.onclick=function(){
-  var arr=loadComments();
-  arr.forEach(function(c){if(String(c.id)===btn.getAttribute('data-comment-like')){c.liked=!c.liked;c.likes=Math.max(0,(c.likes||0)+(c.liked?1:-1))}});
-  saveComments(arr);renderComments();
- }});
- list.querySelectorAll('[data-comment-delete]').forEach(function(btn){btn.onclick=function(){
-  saveComments(loadComments().filter(function(c){return String(c.id)!==btn.getAttribute('data-comment-delete')}));
-  renderComments();
- }});
-}
-(function(){
- var form=$('commentForm');if(!form)return;
- form.addEventListener('submit',function(e){
-  e.preventDefault();
-  var name=$('commentName').value.trim(),text=$('commentText').value.trim();
-  if(!name||!text)return;
-  var arr=loadComments();
-  arr.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),name:name,text:text,ts:Date.now(),likes:0,liked:false});
-  saveComments(arr);
-  $('commentText').value='';
-  renderComments();
- });
-})();
 function applyTheme(th){document.documentElement.setAttribute('data-theme',th);$('themeBtn').innerHTML=th==='dark'?SUN:MOON;try{localStorage.setItem('blog-theme',th)}catch(e){}}
 var savedTheme=null;try{savedTheme=localStorage.getItem('blog-theme')}catch(e){}
 applyTheme(savedTheme||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
@@ -667,7 +590,6 @@ function applyLang(){
  document.querySelectorAll('[data-share="fb"]').forEach(function(el){el.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)});
  document.querySelectorAll('[data-share="x"]').forEach(function(el){el.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(title)+'&url='+encodeURIComponent(url)});
  try{localStorage.setItem('blog-lang',lang)}catch(e){}
- renderComments();
 }
 $('langId').onclick=function(){lang='id';applyLang()};
 $('langEn').onclick=function(){lang='en';applyLang()};
