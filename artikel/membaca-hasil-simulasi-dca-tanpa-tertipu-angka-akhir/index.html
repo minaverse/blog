@@ -425,6 +425,18 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
   .connect-main span{white-space:normal}
 }
 
+
+/* Mobile/stacked order: article -> Comments -> sidebar -> About Me (no DOM duplication) */
+@media (max-width:1023px){
+  #reader{display:flex;flex-direction:column;gap:22px}
+  #reader>[data-lang-block],.reader-layout,.reader-tail,.reader-tail>[data-lang-block]{display:contents}
+  #reader [hidden]{display:none!important}
+  .back-btn{order:0;align-self:flex-start;margin-bottom:-9px}
+  .reader-layout>article{order:1}
+  .comments-panel{order:2}
+  .reader-aside{order:3}
+  .about-me{order:4}
+}
 </style>
 <script type="application/ld+json">
 {
