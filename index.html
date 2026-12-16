@@ -212,17 +212,13 @@ footer .to-top:hover{color:var(--ink)}
   .article-card{flex-direction:column;align-items:stretch;gap:0;padding:0;border:1px solid var(--stroke2);border-radius:24px;overflow:hidden;background:var(--card);box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
   .article-card:hover{background:var(--card);transform:translateY(-3px)}
   .article-card:focus-visible{outline-offset:2px;border-radius:24px}
-  .article-card.featured{grid-column:1/-1}
   .card-cover{display:block;flex:none;height:210px;overflow:hidden}
-  .article-card.featured .card-cover{height:320px}
   .card-badge{position:absolute;top:16px;left:16px;z-index:1}
   .card-body{display:flex;flex-direction:column;flex:1;width:100%;padding:24px 26px 26px}
   .article-card .meta{font-size:.82rem}
   .article-card .meta-cat,.article-card .meta-sep-cat{display:none}
   .article-card h3{font-size:1.32rem;line-height:1.35;margin:10px 0 8px}
-  .article-card.featured h3{font-size:1.9rem;line-height:1.28;max-width:26ch}
   .article-card p{-webkit-line-clamp:3}
-  .article-card.featured p{-webkit-line-clamp:unset;font-size:1rem}
   .read-more{display:block;margin-top:auto;padding-top:18px;font-weight:800;font-size:.95rem;color:var(--ink)}
 }
 
@@ -282,7 +278,6 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
   #artikel .panel--light .sec-head{margin-bottom:18px}
   #grid{gap:18px}
   .card-cover{height:150px}
-  .article-card.featured .card-cover{height:220px}
   .card-body{padding:20px 22px 22px}
 }
 @media (max-width:640px){
@@ -803,7 +798,9 @@ var SLUGS = {
 function articleUrl(a){ return "artikel/" + SLUGS[a.id] + "/"; }
 function cleanUrl(a){ return "https://blog.minaverse.tech/artikel/" + SLUGS[a.id] + "/"; }
 var lang = (function(){try{var v=localStorage.getItem("blog-lang");return v==="id"?"id":"en"}catch(e){return "en"}})(), activeCat = "all", query = "", openId = null;
-var page = 1, PER_PAGE = 5;
+var page = 1;
+/* Desktop grid 2 kolom: 6 artikel/halaman; mobile row: 5/halaman */
+function perPage(){ return window.matchMedia("(min-width:641px)").matches ? 6 : 5; }
 var shareData = null, shareFeedbackTimer = null;
 var $ = function(id){ return document.getElementById(id); };
 function t(){ return I18N[lang]; }
@@ -964,10 +961,10 @@ function renderPagination(totalPages){
 
 function renderList(){
   var list = filtered();
-  var totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  var totalPages = Math.max(1, Math.ceil(list.length / perPage()));
   if (page > totalPages) page = totalPages;
   if (page < 1) page = 1;
-  var pageItems = list.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  var pageItems = list.slice((page - 1) * perPage(), page * perPage());
   $("grid").innerHTML = pageItems.length ? pageItems.map(cardHTML).join("") :
     '<div class="empty"><b>' + t().emptyTitle + '</b>' + t().emptyBody + '</div>';
   renderPagination(totalPages);
@@ -975,7 +972,7 @@ function renderList(){
 }
 
 function goToPage(next){
-  var totalPages = Math.max(1, Math.ceil(filtered().length / PER_PAGE));
+  var totalPages = Math.max(1, Math.ceil(filtered().length / perPage()));
   page = Math.min(Math.max(1, next), totalPages);
   renderList();
   $("artikel").scrollIntoView({ behavior: "smooth" });
@@ -1152,6 +1149,13 @@ function redirectHashArticle(){
 }
 window.addEventListener("hashchange", redirectHashArticle);
 redirectHashArticle();
+
+  /* Pagination menyesuaikan breakpoint desktop/mobile */
+  (function(){
+    var mq=window.matchMedia("(min-width:641px)");
+    function onChange(){ renderList(); }
+    if(mq.addEventListener) mq.addEventListener("change", onChange);
+  })();
 
   /* Pindah search ke header di desktop, kembali ke hero di mobile */
   (function(){
