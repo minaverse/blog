@@ -202,6 +202,7 @@ footer .to-top:hover{color:var(--ink)}
 .share-btn svg{width:21px;height:21px;fill:currentColor;display:block}
 .share-btn.wa{color:#1eb85c}
 .share-btn.fb{color:#1877f2}
+.share-btn.ig{color:#d62976}.share-btn:disabled{opacity:.55;cursor:wait;transform:none}
 .share-btn svg.share-ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .share-feedback{color:var(--muted);font-size:.88rem;font-weight:700;min-height:1.2em}
 .related{margin-top:26px}
@@ -530,6 +531,7 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
       <a class="share-btn wa" data-share="wa" href="#" target="_blank" rel="noopener" aria-label="Bagikan ke WhatsApp" title="WhatsApp"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></a>
       <a class="share-btn fb" data-share="fb" href="#" target="_blank" rel="noopener" aria-label="Bagikan ke Facebook" title="Facebook"><svg viewBox="0 0 320 512" aria-hidden="true"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg></a>
       <a class="share-btn" data-share="x" href="#" target="_blank" rel="noopener" aria-label="Bagikan ke X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.5 22H3.4l7.3-8.3L2.7 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg></a>
+      <button class="share-btn ig" data-share="ig" type="button" aria-label="Bagikan ke Instagram Story" title="Instagram Story"><svg class="share-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></button>
       <button class="share-btn" data-share="native" type="button" aria-label="Bagikan artikel" title="Bagikan"><svg class="share-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
       <span class="share-feedback" data-share-feedback aria-live="polite"></span>
     </div>
@@ -556,6 +558,7 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
       <a class="share-btn wa" data-share="wa" href="#" target="_blank" rel="noopener" aria-label="Share on WhatsApp" title="WhatsApp"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></a>
       <a class="share-btn fb" data-share="fb" href="#" target="_blank" rel="noopener" aria-label="Share on Facebook" title="Facebook"><svg viewBox="0 0 320 512" aria-hidden="true"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg></a>
       <a class="share-btn" data-share="x" href="#" target="_blank" rel="noopener" aria-label="Share on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.5 22H3.4l7.3-8.3L2.7 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg></a>
+      <button class="share-btn ig" data-share="ig" type="button" aria-label="Share to Instagram Story" title="Instagram Story"><svg class="share-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></button>
       <button class="share-btn" data-share="native" type="button" aria-label="Share article" title="Share"><svg class="share-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
       <span class="share-feedback" data-share-feedback aria-live="polite"></span>
     </div>
@@ -702,6 +705,106 @@ var SEARCH_ARTICLES=[{"slug": "a-state-afraid-of-its-own-timeline", "title": {"i
     location.href=found.length?'../'+found[0].slug+'/':'../../#artikel';
   });
 })();
+
+
+/* Instagram Story flyer: generated in-browser on canvas, 1080x1920 */
+var STORY_STATS={
+ 'when-the-economy-grows-but-the-market-loses-confidence':{id:[['-37,62%','IHSG year to date'],['+5,47%','PDB triwulan III 2026']],en:[['-37.62%','JCI year to date'],['+5.47%','GDP Q3 2026']]},
+ 'too-rich-for-help-too-poor-for-peace':{id:[['57,33 jt','Kelas menengah 2019'],['47,85 jt','Kelas menengah 2024']],en:[['57.33M','Middle class 2019'],['47.85M','Middle class 2024']]},
+ 'a-state-afraid-of-its-own-timeline':{id:[['127','Konten ditakedown'],['74%','Atas permintaan Komdigi']],en:[['127','Contents taken down'],['74%','At Komdigi\u2019s request']]}
+};
+function storyFeedback(msg){document.querySelectorAll('[data-share-feedback]').forEach(function(el){el.textContent=msg});if(msg)setTimeout(function(){document.querySelectorAll('[data-share-feedback]').forEach(function(el){if(el.textContent===msg)el.textContent=''})},3200)}
+function wrapText(ctx,text,maxW){var words=String(text).split(/\s+/),lines=[],line='';words.forEach(function(w){var t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t});if(line)lines.push(line);return lines}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function loadCoverImage(block){
+ return new Promise(function(resolve){
+  var img=block.querySelector('.cover img');
+  if(img){var i=new Image();i.onload=function(){resolve(i)};i.onerror=function(){resolve(null)};i.src=img.getAttribute('src');return}
+  var svg=block.querySelector('.cover svg');
+  if(svg){var clone=svg.cloneNode(true);clone.setAttribute('xmlns','http://www.w3.org/2000/svg');clone.setAttribute('width','1280');clone.setAttribute('height','800');
+   var url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml;charset=utf-8'}));
+   var i2=new Image();i2.onload=function(){resolve(i2)};i2.onerror=function(){resolve(null)};i2.src=url;return}
+  resolve(null);
+ });
+}
+async function makeStoryFlyer(){
+ var block=null;
+ document.querySelectorAll('[data-lang-block="'+lang+'"]').forEach(function(el){if(el.querySelector('h1'))block=el});
+ var title=ARTICLE.title[lang];
+ var dekEl=block?block.querySelector('.dek'):null;
+ var dek=dekEl?dekEl.textContent.trim():'';
+ var capEl=block?block.querySelector('.cover-caption'):null;
+ var caption=capEl?capEl.textContent.replace(/\s+/g,' ').trim():'';
+ var cover=block?await loadCoverImage(block):null;
+ var W=1080,H=1920,PAD=84,CW=W-PAD*2;
+ var cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ var ctx=cv.getContext('2d');
+ var bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#e9ebf8');bg.addColorStop(.55,'#f3effc');bg.addColorStop(1,'#e6f0fb');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ function blob(x,y,r,color){var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
+ blob(120,180,520,'rgba(139,92,246,.20)');blob(1020,760,560,'rgba(91,140,255,.18)');blob(160,1760,540,'rgba(34,197,94,.12)');
+ var F='Helvetica, Arial, sans-serif';
+ var y=150;
+ if(cover){
+  var ph=560;ctx.save();roundRect(ctx,PAD,y,CW,ph,36);ctx.clip();
+  var scale=Math.max(CW/cover.naturalWidth,ph/cover.naturalHeight);
+  var dw=cover.naturalWidth*scale,dh=cover.naturalHeight*scale;
+  ctx.drawImage(cover,PAD+(CW-dw)/2,y+(ph-dh)/2,dw,dh);ctx.restore();
+  ctx.strokeStyle='rgba(23,20,43,.10)';ctx.lineWidth=2;roundRect(ctx,PAD,y,CW,ph,36);ctx.stroke();
+  y+=ph+18;
+ }
+ if(caption){
+  ctx.font='400 27px '+F;ctx.fillStyle='#7a7590';ctx.textAlign='left';
+  wrapText(ctx,caption,CW).slice(0,2).forEach(function(l){y+=36;ctx.fillText(l,PAD,y)});
+  y+=34;
+ }else y+=26;
+ var tSize=78,lines;
+ while(tSize>50){ctx.font='700 '+tSize+'px '+F;lines=wrapText(ctx,title,CW);if(lines.length<=4)break;tSize-=6}
+ var grad=ctx.createLinearGradient(PAD,0,PAD+CW,0);grad.addColorStop(0,'#7c3aed');grad.addColorStop(1,'#2563eb');
+ var gradFrom=Math.max(1,Math.floor(lines.length*0.55));
+ ctx.textAlign='left';
+ lines.forEach(function(l,i){y+=tSize*1.14;ctx.fillStyle=i>=gradFrom?grad:'#17142b';ctx.fillText(l,PAD,y)});
+ y+=44;
+ ctx.font='400 40px '+F;ctx.fillStyle='#4b4763';
+ wrapText(ctx,dek,CW).slice(0,4).forEach(function(l){y+=58;ctx.fillText(l,PAD,y)});
+ var stats=(STORY_STATS[ARTICLE.slug]||{})[lang];
+ if(stats){
+  y+=54;var bw=(CW-28)/2,bh=196;
+  stats.forEach(function(s,i){
+   var x=PAD+i*(bw+28);
+   ctx.fillStyle='rgba(255,255,255,.55)';roundRect(ctx,x,y,bw,bh,30);ctx.fill();
+   ctx.strokeStyle='rgba(23,20,43,.10)';ctx.lineWidth=2;roundRect(ctx,x,y,bw,bh,30);ctx.stroke();
+   ctx.textAlign='center';ctx.font='700 68px '+F;ctx.fillStyle=grad;ctx.fillText(s[0],x+bw/2,y+92);
+   ctx.font='400 31px '+F;ctx.fillStyle='#5b5670';
+   wrapText(ctx,s[1],bw-48).slice(0,2).forEach(function(l,j){ctx.fillText(l,x+bw/2,y+142+j*38)});
+  });
+  y+=bh;
+ }
+ var pill=(lang==='id'?'Baca di blog.minaverse.tech':'Read at blog.minaverse.tech');
+ ctx.font='700 36px '+F;var pw=ctx.measureText(pill).width+84,px=(W-pw)/2,py=H-196;
+ ctx.fillStyle='#17142b';roundRect(ctx,px,py,pw,84,42);ctx.fill();
+ ctx.fillStyle='#ffffff';ctx.textAlign='center';ctx.fillText(pill,W/2,py+55);
+ return new Promise(function(resolve){cv.toBlob(resolve,'image/png')});
+}
+document.querySelectorAll('[data-share="ig"]').forEach(function(btn){btn.onclick=async function(){
+ if(btn.disabled)return;btn.disabled=true;
+ storyFeedback(lang==='id'?'Membuat gambar story\u2026':'Creating story image\u2026');
+ try{
+  var blob=await makeStoryFlyer();
+  if(!blob)throw new Error('no blob');
+  var name=ARTICLE.slug+'-story-'+lang+'.png';
+  var file=null;try{file=new File([blob],name,{type:'image/png'})}catch(e){}
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+   try{await navigator.share({files:[file],title:ARTICLE.title[lang]});storyFeedback('');btn.disabled=false;return}
+   catch(e){if(e&&e.name==='AbortError'){storyFeedback('');btn.disabled=false;return}}
+  }
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  storyFeedback(lang==='id'?'Gambar story terunduh':'Story image downloaded');
+ }catch(e){storyFeedback(lang==='id'?'Gagal membuat gambar':'Could not create image')}
+ btn.disabled=false;
+}});
 
 applyLang();
 </script>
