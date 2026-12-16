@@ -717,7 +717,6 @@ async function makeStoryFlyer(){
 }
 document.querySelectorAll('[data-share="ig"]').forEach(function(btn){btn.onclick=async function(){
  if(btn.disabled)return;btn.disabled=true;
- storyFeedback(lang==='id'?'Membuat gambar story\u2026':'Creating story image\u2026');
  try{
   var blob=await makeStoryFlyer();
   if(!blob)throw new Error('no blob');
