@@ -162,12 +162,12 @@ section{margin-top:26px}
 .socials svg{width:23px;height:23px;fill:currentColor}
 .socials svg.mail{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-footer{margin:34px 0 8px;padding:10px 6px 36px;color:var(--muted)}
-footer p{color:var(--muted);font-size:.95rem;line-height:1.6}
-footer .f-links{display:flex;gap:10px 30px;flex-wrap:wrap;margin-top:20px}
+footer{margin:34px 0 8px;padding:10px 6px 36px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+footer p{color:var(--muted);font-size:.95rem;line-height:1.6;margin:0}
+footer .f-links{display:flex;gap:10px 30px;flex-wrap:wrap;margin:0 0 0 auto;justify-content:flex-end}
 footer .f-links a{padding:6px 0;font-weight:600;font-size:.95rem;color:var(--muted)}
 footer .f-links a:hover{color:var(--ink)}
-footer .to-top{display:inline-block;margin-top:22px;padding:6px 0;font-weight:600;font-size:.95rem;color:var(--muted)}
+footer .to-top{display:inline-block;margin-top:0;padding:6px 0;font-weight:600;font-size:.95rem;color:var(--muted)}
 footer .to-top:hover{color:var(--ink)}
 
 /* Reader */
@@ -316,6 +316,22 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
 }
 .hero .eyebrow{font-size:18px;color:var(--ink);margin-bottom:7px}
 .hero .lead{font-style:italic}
+
+/* Wider desktop layout (>=1280px), mobile/tablet unchanged */
+@media (min-width:1280px){
+  .wrap{width:min(1580px,100% - 72px)}
+  .panel{padding:clamp(28px,3.1vw,44px)}
+  .hero{padding:clamp(28px,3.1vw,44px)}
+  .article{padding:44px 48px 40px}
+  .article .inner{max-width:980px}
+  .prose{font-size:1.08rem}
+}
+
+/* Footer: one full-width row (copyright left, links right); stack on mobile */
+@media (max-width:640px){
+  footer{flex-direction:column;align-items:flex-start;gap:14px}
+  footer .f-links{margin-left:0;justify-content:flex-start;gap:8px 22px}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -479,8 +495,8 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
     <a href="https://github.com/minaverse" target="_blank" rel="noopener">GitHub</a>
     <a href="https://x.com/shillerchain" target="_blank" rel="noopener">X</a>
     <a href="https://minaverse.tech" target="_blank" rel="noopener" data-i18n="navPortfolio">Portofolio</a>
+    <a href="#" class="to-top" id="toTop" data-i18n="backToTop">Ke atas</a>
   </div>
-  <a href="#" class="to-top" id="toTop" data-i18n="backToTop">Ke atas</a>
 </footer>
 </div>
 <script>
