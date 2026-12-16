@@ -334,6 +334,93 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
   footer{flex-direction:column;align-items:flex-start;gap:14px}
   footer .f-links{margin-left:0;justify-content:flex-start;gap:8px 22px}
 }
+
+/* Article layout: left column + right sidebar (non-sticky), comments + About Me below */
+.reader-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"article aside" "comments ." "about .";gap:22px;align-items:start;margin-top:13px}
+.reader-layout>article{grid-area:article;margin-top:0;min-width:0}
+.reader-layout .article .inner{max-width:none;margin:0}
+.reader-layout .article .cover{height:clamp(190px,22vw,300px)}
+.reader-aside{grid-area:aside;position:static;display:flex;flex-direction:column;gap:22px;min-width:0}
+.side-panel{border-radius:24px;padding:26px;box-shadow:var(--shadow-sm)}
+.side-panel h2{font-size:1.35rem;letter-spacing:-.015em;margin-bottom:8px}
+.more-item{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.more-item:last-child{border-bottom:none;padding-bottom:2px}
+.more-thumb{width:84px;height:84px;border-radius:16px;overflow:hidden;position:relative;flex:none}
+.more-thumb svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.more-meta{color:var(--faint);font-size:.74rem;font-weight:600;line-height:1.55}
+.more-meta .meta-cat{color:var(--accent);font-weight:700}
+.more-item h3{font-size:.98rem;line-height:1.42;letter-spacing:-.01em;margin-top:4px;transition:color .2s}
+.more-item:hover h3{color:var(--accent)}
+.cat-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--muted);transition:color .2s}
+.cat-row:last-child{border-bottom:none;padding-bottom:2px}
+.cat-row:hover{color:var(--ink)}
+.cat-count{min-width:26px;height:24px;padding:0 8px;border-radius:999px;display:inline-grid;place-items:center;font-size:.78rem;font-weight:800;background:color-mix(in srgb,currentColor 14%,transparent)}
+.connect-item{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
+.connect-item:last-child{border-bottom:none;padding-bottom:2px}
+.connect-avatar{position:relative;width:50px;height:50px;flex:none}
+.connect-avatar>img{width:50px;height:50px;border-radius:50%;object-fit:cover;display:block;border:1px solid var(--stroke2)}
+.connect-badge{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--bg2);color:#fff}
+.connect-badge svg{width:11px;height:11px;fill:currentColor;display:block}
+.connect-badge.linkedin{background:#0a66c2}
+.connect-badge.x{background:#000}
+.connect-badge.github{background:#24292f}
+.connect-main{min-width:0}
+.connect-main b{display:block;font-size:.96rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.connect-main span{display:block;color:var(--faint);font-size:.8rem;font-weight:600;white-space:nowrap}
+.follow-btn{margin-left:auto;flex:none;border:1px solid var(--stroke2);background:var(--card);color:var(--ink);font-weight:700;font-size:.86rem;padding:8px 18px;border-radius:999px;transition:.2s}
+.follow-btn:hover{background:var(--dark-btn);color:var(--dark-btn-ink);border-color:transparent}
+.comments-panel{grid-area:comments;margin-top:0;min-width:0}
+.comments-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.comments-head h2{font-size:1.5rem;letter-spacing:-.015em}
+.comments-count{min-width:28px;height:26px;padding:0 9px;border-radius:999px;display:inline-grid;place-items:center;font-size:.82rem;font-weight:800;background:color-mix(in srgb,currentColor 12%,transparent)}
+.comments-note{color:var(--faint);font-size:.86rem;line-height:1.6;margin-bottom:18px}
+.comment-form{display:grid;gap:10px}
+.comment-form input,.comment-form textarea{background:var(--input-bg);border:1px solid var(--line);border-radius:14px;padding:13px 16px;font:inherit;font-size:.96rem;color:var(--ink);outline:none;width:100%;transition:border-color .2s}
+.comment-form input:focus,.comment-form textarea:focus{border-color:var(--accent)}
+.comment-form textarea{resize:vertical;min-height:92px;line-height:1.6}
+.comment-form button{justify-self:end;background:var(--dark-btn);color:var(--dark-btn-ink);font-weight:700;padding:12px 24px;border-radius:999px;font-size:.94rem;min-height:46px;transition:transform .2s}
+.comment-form button:hover{transform:translateY(-1px)}
+.comments-list{margin-top:8px}
+.comments-empty{color:var(--muted);padding:20px 0 4px;border-top:1px solid var(--line);margin-top:18px}
+.comment-item{display:flex;gap:13px;padding:18px 0;border-top:1px solid var(--line)}
+.comment-avatar{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:800;font-size:1rem}
+.comment-main{min-width:0;flex:1}
+.comment-meta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.comment-meta b{font-size:.96rem}
+.comment-meta time{color:var(--faint);font-size:.8rem;font-weight:600}
+.comment-text{color:var(--muted);line-height:1.7;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.comment-actions{display:flex;gap:16px;margin-top:8px}
+.comment-actions button{font-size:.84rem;font-weight:700;color:var(--faint);padding:4px 0}
+.comment-actions button:hover,.comment-actions button.liked{color:var(--accent)}
+.about-me{grid-area:about;margin-top:0;grid-template-columns:160px minmax(0,1fr);gap:32px}
+.about-me .photo{width:160px;height:160px}
+.about-me .eyebrow{margin-bottom:8px}
+@media (min-width:901px){
+  .menu{margin-right:auto;margin-left:28px}
+  .nav-tools .search{margin-top:0;width:300px;min-height:46px;padding:3px 3px 3px 16px}
+  .nav-tools .search .go{min-height:38px;padding:0 16px}
+}
+.nav-tools .search{position:relative}
+.search-results{position:absolute;top:calc(100% + 10px);left:0;right:0;background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--stroke);border-radius:18px;padding:6px;box-shadow:var(--shadow);z-index:60;display:none}
+.search-results.open{display:block}
+.search-results a{display:block;padding:11px 13px;border-radius:12px;font-weight:700;font-size:.9rem;line-height:1.4}
+.search-results a:hover{background:color-mix(in srgb,var(--card) 55%,transparent);color:var(--accent)}
+.search-results p{padding:11px 13px;color:var(--muted);font-size:.9rem}
+@media (max-width:1023px){
+  .reader-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"article" "aside" "comments" "about"}
+}
+@media (max-width:900px){
+  .nav-tools .search{display:none}
+}
+@media (max-width:640px){
+  .side-panel{padding:22px 20px}
+  .about-me{grid-template-columns:1fr;gap:20px;text-align:center}
+  .about-me .photo{width:140px;height:140px;margin:0 auto}
+  .about-me p{margin:0 auto}
+  .about-me .socials{justify-content:center}
+  .connect-main span{white-space:normal}
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -379,11 +466,18 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
     <a class="brand" href="https://blog.minaverse.tech/" aria-label="Sabar Riyanto — minaverse"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgNyA5NiA1OCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMb2dvIFNSIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3JHcmFkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhiNWNmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzViOGNmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMmM1NWUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDx0ZXh0IHg9IjQ4IiB5PSIzNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiCiAgICAgICAgZm9udC1mYW1pbHk9IlNvcmEsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iODAwIgogICAgICAgIGxldHRlci1zcGFjaW5nPSIxIiBmaWxsPSJ1cmwoI3NyR3JhZCkiPlNSPC90ZXh0PgogIDxnIHRyYW5zZm9ybT0icm90YXRlKC0xOCA0OCAzNikiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNzckdyYWQpIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik02IDM2IEE0MiAyMCAwIDAgMSA5MCAzNiIvPgogICAgPHBhdGggZD0iTTkwIDM2IEE0MiAyMCAwIDAgMSA2IDM2IiBzdHJva2UtZGFzaGFycmF5PSIxIDkiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iOCIgY3k9IjQ5IiByPSI1IiBmaWxsPSIjOGI1Y2Y2Ii8+CiAgPGNpcmNsZSBjeD0iODgiIGN5PSIyMyIgcj0iNSIgZmlsbD0iIzIyYzU1ZSIvPgogIDxyZWN0IHg9IjQ5LjciIHk9IjUwLjUiIHdpZHRoPSI5IiBoZWlnaHQ9IjkiIHJ4PSIxLjYiIGZpbGw9IiM1YjhjZmYiIHRyYW5zZm9ybT0icm90YXRlKDQ1IDU0LjIgNTUpIi8+Cjwvc3ZnPgo=" alt="Logo SR"></a>
     <div class="menu">
       <a href="../../" data-i18n="navHome">Beranda</a>
-      <a href="../../#artikel" data-i18n="navArticles">Artikel</a>
+      <a href="../../#artikel" class="active" data-i18n="navArticles">Artikel</a>
       <a href="../../#kategori" data-i18n="navCategories">Kategori</a>
       <a href="../../#tentang" data-i18n="navAbout">Tentang</a>
     </div>
     <div class="nav-tools">
+      <form class="search" id="searchForm" role="search">
+        <label class="field">
+          <input id="searchInput" type="search" data-i18n-ph="searchPh" placeholder="Cari artikel…" aria-label="Cari artikel" autocomplete="off">
+        </label>
+        <button class="go" type="submit" data-i18n="searchBtn">Cari</button>
+        <div class="search-results" id="searchResults"></div>
+      </form>
       <div class="lang" role="group" aria-label="Bahasa / Language">
         <button id="langId" class="on" type="button" aria-pressed="true">ID</button>
         <button id="langEn" type="button" aria-pressed="false">EN</button>
@@ -404,7 +498,8 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
 <main id="reader">
 <div data-lang-block="id">
   <a class="back-btn" href="../../">← Kembali</a>
-  <article class="article glass"><div class="inner">
+  <div class="reader-layout">
+<article class="article glass"><div class="inner">
     <span class="cat-badge">Teknologi</span>
     <h1>Membangun Tools Web Tanpa Biaya Server: Prinsip Zero-Cost yang Saya Pakai</h1>
     <p class="dek">Semua proyek publik saya berjalan tanpa server berbayar. Ini prinsipnya: client-side dulu, data di perangkat pengguna, dan hosting statis yang gratis.</p>
@@ -427,16 +522,15 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
       <span class="share-feedback" data-share-feedback aria-live="polite"></span>
     </div>
   </div></article>
-  <section class="related"><div class="panel glass panel--light">
-    <h2>Artikel lain</h2>
-    <div class="article-list"><a class="article-row" href="../di-balik-capitalens-ai-dashboard-keuangan-yang-berjalan-sepenuhnya-di-browser/"><span class="row-main"><span class="meta"><span>8 Desember 2026</span><span aria-hidden="true">·</span><span class="meta-cat">Proyek</span><span aria-hidden="true">·</span><span>7 menit baca</span></span><h3>Di Balik CAPITALENS AI: Dashboard Keuangan yang Berjalan Sepenuhnya di Browser</h3><p>Simulasi investasi, proyeksi, dan wawasan berbasis aturan — tanpa backend, tanpa database berbayar. Begini cara saya merancangnya.</p></span><span class="card-cover cover related-cover"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gcapitalensrel1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="640" height="400" fill="url(#gcapitalensrel1)"/><rect x="110" y="240" width="44" height="90" rx="12" fill="rgba(255,255,255,0.35)"/><rect x="184" y="180" width="44" height="150" rx="12" fill="rgba(255,255,255,0.46)"/><rect x="258" y="210" width="44" height="120" rx="12" fill="rgba(255,255,255,0.57)"/><rect x="332" y="120" width="44" height="210" rx="12" fill="rgba(255,255,255,0.68)"/><rect x="406" y="150" width="44" height="180" rx="12" fill="rgba(255,255,255,0.79)"/><rect x="480" y="70" width="44" height="260" rx="12" fill="rgba(255,255,255,0.90)"/><path d="M110 300 L258 220 L406 250 L554 110" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="554" cy="110" r="10" fill="#fff"/></svg></span></a>
-<a class="article-row" href="../solsafe-cara-saya-membuat-pemeriksa-keamanan-token-solana-yang-jujur/"><span class="row-main"><span class="meta"><span>5 Desember 2026</span><span aria-hidden="true">·</span><span class="meta-cat">Proyek</span><span aria-hidden="true">·</span><span>5 menit baca</span></span><h3>SolSafe: Cara Saya Membuat Pemeriksa Keamanan Token Solana yang Jujur</h3><p>Tempel alamat mint, dapatkan skor risiko, otoritas mint/freeze, distribusi holder, dan likuiditas terkunci. Prinsipnya: kalau data tidak lengkap, jangan pernah tampil hijau.</p></span><span class="card-cover cover related-cover"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gsolsaferel2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset=".55" stop-color="#14b8a6"/><stop offset="1" stop-color="#5b8cff"/></linearGradient></defs><rect width="640" height="400" fill="url(#gsolsaferel2)"/><path d="M320 70l110 40v90c0 72-48 118-110 140C258 318 210 272 210 200v-90z" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.75)" stroke-width="3"/><path d="M272 202l34 34 66-72" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="110" r="8" fill="rgba(255,255,255,.7)"/><circle cx="500" cy="300" r="11" fill="rgba(255,255,255,.55)"/><circle cx="478" cy="96" r="6" fill="rgba(255,255,255,.8)"/></svg></span></a>
-<a class="article-row" href="../belajar-typescript-untuk-react-hal-yang-saya-harap-tahu-lebih-awal/"><span class="row-main"><span class="meta"><span>28 November 2026</span><span aria-hidden="true">·</span><span class="meta-cat">Tutorial</span><span aria-hidden="true">·</span><span>8 menit baca</span></span><h3>Belajar TypeScript untuk React: Hal yang Saya Harap Tahu Lebih Awal</h3><p>Dari JavaScript polos ke TypeScript yang ketat: tipe props, union type untuk state, dan kenapa `any` adalah utang yang bunganya mahal.</p></span><span class="card-cover cover related-cover"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gtypescript-reactrel3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="640" height="400" fill="url(#gtypescript-reactrel3)"/><g font-family="ui-monospace,Menlo,monospace" font-weight="700"><text x="150" y="215" font-size="120" fill="rgba(255,255,255,.92)">&lt;/&gt;</text><text x="392" y="150" font-size="34" fill="rgba(255,255,255,.65)">const</text><text x="392" y="205" font-size="34" fill="rgba(255,255,255,.85)">type T</text><text x="392" y="260" font-size="34" fill="rgba(255,255,255,.55)">=&gt; void</text></g><circle cx="120" cy="320" r="9" fill="rgba(255,255,255,.6)"/><circle cx="540" cy="90" r="12" fill="rgba(255,255,255,.5)"/></svg></span></a></div>
-  </div></section>
+<aside class="reader-aside"><div class="side-panel glass"><h2>Artikel lainnya</h2><a class="more-item" href="../di-balik-capitalens-ai-dashboard-keuangan-yang-berjalan-sepenuhnya-di-browser/"><span class="more-thumb"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gcapitalensrel1-more-id" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="640" height="400" fill="url(#gcapitalensrel1-more-id)"/><rect x="110" y="240" width="44" height="90" rx="12" fill="rgba(255,255,255,0.35)"/><rect x="184" y="180" width="44" height="150" rx="12" fill="rgba(255,255,255,0.46)"/><rect x="258" y="210" width="44" height="120" rx="12" fill="rgba(255,255,255,0.57)"/><rect x="332" y="120" width="44" height="210" rx="12" fill="rgba(255,255,255,0.68)"/><rect x="406" y="150" width="44" height="180" rx="12" fill="rgba(255,255,255,0.79)"/><rect x="480" y="70" width="44" height="260" rx="12" fill="rgba(255,255,255,0.90)"/><path d="M110 300 L258 220 L406 250 L554 110" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="554" cy="110" r="10" fill="#fff"/></svg></span><span><span class="more-meta"><span class="meta-cat">Proyek</span> · 8 Desember 2026 · 7 menit baca</span><h3>Di Balik CAPITALENS AI: Dashboard Keuangan yang Berjalan Sepenuhnya di Browser</h3></span></a><a class="more-item" href="../solsafe-cara-saya-membuat-pemeriksa-keamanan-token-solana-yang-jujur/"><span class="more-thumb"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gsolsaferel2-more-id" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset=".55" stop-color="#14b8a6"/><stop offset="1" stop-color="#5b8cff"/></linearGradient></defs><rect width="640" height="400" fill="url(#gsolsaferel2-more-id)"/><path d="M320 70l110 40v90c0 72-48 118-110 140C258 318 210 272 210 200v-90z" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.75)" stroke-width="3"/><path d="M272 202l34 34 66-72" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="110" r="8" fill="rgba(255,255,255,.7)"/><circle cx="500" cy="300" r="11" fill="rgba(255,255,255,.55)"/><circle cx="478" cy="96" r="6" fill="rgba(255,255,255,.8)"/></svg></span><span><span class="more-meta"><span class="meta-cat">Proyek</span> · 5 Desember 2026 · 5 menit baca</span><h3>SolSafe: Cara Saya Membuat Pemeriksa Keamanan Token Solana yang Jujur</h3></span></a><a class="more-item" href="../belajar-typescript-untuk-react-hal-yang-saya-harap-tahu-lebih-awal/"><span class="more-thumb"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gtypescript-reactrel3-more-id" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="640" height="400" fill="url(#gtypescript-reactrel3-more-id)"/><g font-family="ui-monospace,Menlo,monospace" font-weight="700"><text x="150" y="215" font-size="120" fill="rgba(255,255,255,.92)">&lt;/&gt;</text><text x="392" y="150" font-size="34" fill="rgba(255,255,255,.65)">const</text><text x="392" y="205" font-size="34" fill="rgba(255,255,255,.85)">type T</text><text x="392" y="260" font-size="34" fill="rgba(255,255,255,.55)">=&gt; void</text></g><circle cx="120" cy="320" r="9" fill="rgba(255,255,255,.6)"/><circle cx="540" cy="90" r="12" fill="rgba(255,255,255,.5)"/></svg></span><span><span class="more-meta"><span class="meta-cat">Tutorial</span> · 28 November 2026 · 8 menit baca</span><h3>Belajar TypeScript untuk React: Hal yang Saya Harap Tahu Lebih Awal</h3></span></a></div><div class="side-panel glass"><h2>Kategori</h2><a class="cat-row" href="../../#kategori"><span>Semua</span><span class="cat-count">8</span></a><a class="cat-row" href="../../#kategori"><span>Teknologi</span><span class="cat-count">1</span></a><a class="cat-row" href="../../#kategori"><span>Proyek</span><span class="cat-count">2</span></a><a class="cat-row" href="../../#kategori"><span>Ekonomi</span><span class="cat-count">1</span></a><a class="cat-row" href="../../#kategori"><span>Politik</span><span class="cat-count">1</span></a><a class="cat-row" href="../../#kategori"><span>Catatan</span><span class="cat-count">1</span></a><a class="cat-row" href="../../#kategori"><span>Tutorial</span><span class="cat-count">2</span></a></div><div class="side-panel glass"><h2>Connect with me</h2><div class="connect-item"><span class="connect-avatar"><img src="/assets/avatar-linkedin.jpg" alt="Sabar Riyanto"><span class="connect-badge linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg></span></span><span class="connect-main"><a href="https://www.linkedin.com/in/sabar-r" target="_blank" rel="noopener"><b>Sabar Riyanto</b></a><span>LinkedIn · sabar-r</span></span><a class="follow-btn" href="https://www.linkedin.com/in/sabar-r" target="_blank" rel="noopener" aria-label="Ikuti Sabar Riyanto">Ikuti</a></div><div class="connect-item"><span class="connect-avatar"><img src="/assets/avatar-x.jpg" alt="Minaverse"><span class="connect-badge x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.5 22H3.4l7.3-8.3L2.7 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg></span></span><span class="connect-main"><a href="https://x.com/shillerchain" target="_blank" rel="noopener"><b>Minaverse</b></a><span>X · @shillerchain</span></span><a class="follow-btn" href="https://x.com/intent/follow?screen_name=shillerchain" target="_blank" rel="noopener" aria-label="Ikuti Minaverse">Ikuti</a></div><div class="connect-item"><span class="connect-avatar"><img src="/assets/avatar-github.jpg" alt="Minaverse"><span class="connect-badge github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span></span><span class="connect-main"><a href="https://github.com/minaverse" target="_blank" rel="noopener"><b>Minaverse</b></a><span>GitHub · @minaverse</span></span><a class="follow-btn" href="https://github.com/minaverse" target="_blank" rel="noopener" aria-label="Ikuti Minaverse">Ikuti</a></div></div></aside>
+<section class="panel glass comments-panel" aria-label="Komentar"><div class="comments-head"><h2>Komentar</h2><span class="comments-count" data-comments-count>0</span></div><p class="comments-note">Komentar tersimpan di perangkat ini saja dan belum tampil untuk pembaca lain.</p><form class="comment-form" data-comment-form><input name="name" type="text" maxlength="60" required placeholder="Nama" aria-label="Nama" autocomplete="name"><textarea name="comment" maxlength="1000" required placeholder="Tulis komentarmu…" aria-label="Komentar"></textarea><button type="submit">Kirim komentar</button></form><div class="comments-list" data-comments-list></div><p class="comments-empty" data-comments-empty>Belum ada komentar. Jadi yang pertama ya.</p></section>
+<section class="panel glass about about-me"><div class="photo"><img src="/assets/avatar-linkedin.jpg" alt="Foto Sabar Riyanto"></div><div><p class="eyebrow">Tentang Saya</p><h2>Sabar Riyanto</h2><p>Pengembang web di balik minaverse. Di sini saya menulis proses di balik proyek-proyek saya.</p><div class="socials"><a href="https://github.com/minaverse" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a><a href="https://www.linkedin.com/in/sabar-r" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg></a><a href="mailto:sabarr70@gmail.com" aria-label="Email" title="Email"><svg class="mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a></div></div></section>
+</div>
  </div>
 <div data-lang-block="en" hidden>
   <a class="back-btn" href="../../">← Back</a>
-  <article class="article glass"><div class="inner">
+  <div class="reader-layout">
+<article class="article glass"><div class="inner">
     <span class="cat-badge">Technology</span>
     <h1>Building Web Tools With Zero Server Costs: The Principles I Use</h1>
     <p class="dek">All of my public projects run without a paid server. The principles: client-side first, data on the user's device, and free static hosting.</p>
@@ -456,12 +550,10 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
       <span class="share-feedback" data-share-feedback aria-live="polite"></span>
     </div>
   </div></article>
-  <section class="related"><div class="panel glass panel--light">
-    <h2>More articles</h2>
-    <div class="article-list"><a class="article-row" href="../di-balik-capitalens-ai-dashboard-keuangan-yang-berjalan-sepenuhnya-di-browser/"><span class="row-main"><span class="meta"><span>December 8, 2026</span><span aria-hidden="true">·</span><span class="meta-cat">Projects</span><span aria-hidden="true">·</span><span>7 min read</span></span><h3>Behind CAPITALENS AI: A Finance Dashboard That Runs Entirely in the Browser</h3><p>Investment simulations, projections, and rule-based insights — no backend, no paid database. Here's how I designed it.</p></span><span class="card-cover cover related-cover"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gcapitalensrel4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="640" height="400" fill="url(#gcapitalensrel4)"/><rect x="110" y="240" width="44" height="90" rx="12" fill="rgba(255,255,255,0.35)"/><rect x="184" y="180" width="44" height="150" rx="12" fill="rgba(255,255,255,0.46)"/><rect x="258" y="210" width="44" height="120" rx="12" fill="rgba(255,255,255,0.57)"/><rect x="332" y="120" width="44" height="210" rx="12" fill="rgba(255,255,255,0.68)"/><rect x="406" y="150" width="44" height="180" rx="12" fill="rgba(255,255,255,0.79)"/><rect x="480" y="70" width="44" height="260" rx="12" fill="rgba(255,255,255,0.90)"/><path d="M110 300 L258 220 L406 250 L554 110" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="554" cy="110" r="10" fill="#fff"/></svg></span></a>
-<a class="article-row" href="../solsafe-cara-saya-membuat-pemeriksa-keamanan-token-solana-yang-jujur/"><span class="row-main"><span class="meta"><span>December 5, 2026</span><span aria-hidden="true">·</span><span class="meta-cat">Projects</span><span aria-hidden="true">·</span><span>5 min read</span></span><h3>SolSafe: How I Built an Honest Solana Token Safety Checker</h3><p>Paste a mint address, get a risk score, mint/freeze authority, holder distribution, and locked liquidity. The rule: incomplete data never shows green.</p></span><span class="card-cover cover related-cover"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gsolsaferel5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset=".55" stop-color="#14b8a6"/><stop offset="1" stop-color="#5b8cff"/></linearGradient></defs><rect width="640" height="400" fill="url(#gsolsaferel5)"/><path d="M320 70l110 40v90c0 72-48 118-110 140C258 318 210 272 210 200v-90z" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.75)" stroke-width="3"/><path d="M272 202l34 34 66-72" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="110" r="8" fill="rgba(255,255,255,.7)"/><circle cx="500" cy="300" r="11" fill="rgba(255,255,255,.55)"/><circle cx="478" cy="96" r="6" fill="rgba(255,255,255,.8)"/></svg></span></a>
-<a class="article-row" href="../belajar-typescript-untuk-react-hal-yang-saya-harap-tahu-lebih-awal/"><span class="row-main"><span class="meta"><span>November 28, 2026</span><span aria-hidden="true">·</span><span class="meta-cat">Tutorials</span><span aria-hidden="true">·</span><span>8 min read</span></span><h3>Learning TypeScript for React: What I Wish I'd Known Earlier</h3><p>From plain JavaScript to strict TypeScript: prop types, union types for state, and why `any` is a debt with expensive interest.</p></span><span class="card-cover cover related-cover"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gtypescript-reactrel6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="640" height="400" fill="url(#gtypescript-reactrel6)"/><g font-family="ui-monospace,Menlo,monospace" font-weight="700"><text x="150" y="215" font-size="120" fill="rgba(255,255,255,.92)">&lt;/&gt;</text><text x="392" y="150" font-size="34" fill="rgba(255,255,255,.65)">const</text><text x="392" y="205" font-size="34" fill="rgba(255,255,255,.85)">type T</text><text x="392" y="260" font-size="34" fill="rgba(255,255,255,.55)">=&gt; void</text></g><circle cx="120" cy="320" r="9" fill="rgba(255,255,255,.6)"/><circle cx="540" cy="90" r="12" fill="rgba(255,255,255,.5)"/></svg></span></a></div>
-  </div></section>
+<aside class="reader-aside"><div class="side-panel glass"><h2>More articles</h2><a class="more-item" href="../di-balik-capitalens-ai-dashboard-keuangan-yang-berjalan-sepenuhnya-di-browser/"><span class="more-thumb"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gcapitalensrel4-more-en" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="640" height="400" fill="url(#gcapitalensrel4-more-en)"/><rect x="110" y="240" width="44" height="90" rx="12" fill="rgba(255,255,255,0.35)"/><rect x="184" y="180" width="44" height="150" rx="12" fill="rgba(255,255,255,0.46)"/><rect x="258" y="210" width="44" height="120" rx="12" fill="rgba(255,255,255,0.57)"/><rect x="332" y="120" width="44" height="210" rx="12" fill="rgba(255,255,255,0.68)"/><rect x="406" y="150" width="44" height="180" rx="12" fill="rgba(255,255,255,0.79)"/><rect x="480" y="70" width="44" height="260" rx="12" fill="rgba(255,255,255,0.90)"/><path d="M110 300 L258 220 L406 250 L554 110" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="554" cy="110" r="10" fill="#fff"/></svg></span><span><span class="more-meta"><span class="meta-cat">Projects</span> · December 8, 2026 · 7 min read</span><h3>Behind CAPITALENS AI: A Finance Dashboard That Runs Entirely in the Browser</h3></span></a><a class="more-item" href="../solsafe-cara-saya-membuat-pemeriksa-keamanan-token-solana-yang-jujur/"><span class="more-thumb"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gsolsaferel5-more-en" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset=".55" stop-color="#14b8a6"/><stop offset="1" stop-color="#5b8cff"/></linearGradient></defs><rect width="640" height="400" fill="url(#gsolsaferel5-more-en)"/><path d="M320 70l110 40v90c0 72-48 118-110 140C258 318 210 272 210 200v-90z" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.75)" stroke-width="3"/><path d="M272 202l34 34 66-72" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="110" r="8" fill="rgba(255,255,255,.7)"/><circle cx="500" cy="300" r="11" fill="rgba(255,255,255,.55)"/><circle cx="478" cy="96" r="6" fill="rgba(255,255,255,.8)"/></svg></span><span><span class="more-meta"><span class="meta-cat">Projects</span> · December 5, 2026 · 5 min read</span><h3>SolSafe: How I Built an Honest Solana Token Safety Checker</h3></span></a><a class="more-item" href="../belajar-typescript-untuk-react-hal-yang-saya-harap-tahu-lebih-awal/"><span class="more-thumb"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gtypescript-reactrel6-more-en" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="640" height="400" fill="url(#gtypescript-reactrel6-more-en)"/><g font-family="ui-monospace,Menlo,monospace" font-weight="700"><text x="150" y="215" font-size="120" fill="rgba(255,255,255,.92)">&lt;/&gt;</text><text x="392" y="150" font-size="34" fill="rgba(255,255,255,.65)">const</text><text x="392" y="205" font-size="34" fill="rgba(255,255,255,.85)">type T</text><text x="392" y="260" font-size="34" fill="rgba(255,255,255,.55)">=&gt; void</text></g><circle cx="120" cy="320" r="9" fill="rgba(255,255,255,.6)"/><circle cx="540" cy="90" r="12" fill="rgba(255,255,255,.5)"/></svg></span><span><span class="more-meta"><span class="meta-cat">Tutorials</span> · November 28, 2026 · 8 min read</span><h3>Learning TypeScript for React: What I Wish I'd Known Earlier</h3></span></a></div><div class="side-panel glass"><h2>Categories</h2><a class="cat-row" href="../../#kategori"><span>All</span><span class="cat-count">8</span></a><a class="cat-row" href="../../#kategori"><span>Technology</span><span class="cat-count">1</span></a><a class="cat-row" href="../../#kategori"><span>Projects</span><span class="cat-count">2</span></a><a class="cat-row" href="../../#kategori"><span>Economy</span><span class="cat-count">1</span></a><a class="cat-row" href="../../#kategori"><span>Politics</span><span class="cat-count">1</span></a><a class="cat-row" href="../../#kategori"><span>Notes</span><span class="cat-count">1</span></a><a class="cat-row" href="../../#kategori"><span>Tutorials</span><span class="cat-count">2</span></a></div><div class="side-panel glass"><h2>Connect with me</h2><div class="connect-item"><span class="connect-avatar"><img src="/assets/avatar-linkedin.jpg" alt="Sabar Riyanto"><span class="connect-badge linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg></span></span><span class="connect-main"><a href="https://www.linkedin.com/in/sabar-r" target="_blank" rel="noopener"><b>Sabar Riyanto</b></a><span>LinkedIn · sabar-r</span></span><a class="follow-btn" href="https://www.linkedin.com/in/sabar-r" target="_blank" rel="noopener" aria-label="Follow Sabar Riyanto">Follow</a></div><div class="connect-item"><span class="connect-avatar"><img src="/assets/avatar-x.jpg" alt="Minaverse"><span class="connect-badge x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.5 22H3.4l7.3-8.3L2.7 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg></span></span><span class="connect-main"><a href="https://x.com/shillerchain" target="_blank" rel="noopener"><b>Minaverse</b></a><span>X · @shillerchain</span></span><a class="follow-btn" href="https://x.com/intent/follow?screen_name=shillerchain" target="_blank" rel="noopener" aria-label="Follow Minaverse">Follow</a></div><div class="connect-item"><span class="connect-avatar"><img src="/assets/avatar-github.jpg" alt="Minaverse"><span class="connect-badge github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span></span><span class="connect-main"><a href="https://github.com/minaverse" target="_blank" rel="noopener"><b>Minaverse</b></a><span>GitHub · @minaverse</span></span><a class="follow-btn" href="https://github.com/minaverse" target="_blank" rel="noopener" aria-label="Follow Minaverse">Follow</a></div></div></aside>
+<section class="panel glass comments-panel" aria-label="Comments"><div class="comments-head"><h2>Comments</h2><span class="comments-count" data-comments-count>0</span></div><p class="comments-note">Comments are saved on this device only and are not visible to other readers yet.</p><form class="comment-form" data-comment-form><input name="name" type="text" maxlength="60" required placeholder="Your name" aria-label="Your name" autocomplete="name"><textarea name="comment" maxlength="1000" required placeholder="Write your comment…" aria-label="Comments"></textarea><button type="submit">Post comment</button></form><div class="comments-list" data-comments-list></div><p class="comments-empty" data-comments-empty>No comments yet. Be the first.</p></section>
+<section class="panel glass about about-me"><div class="photo"><img src="/assets/avatar-linkedin.jpg" alt="Foto Sabar Riyanto"></div><div><p class="eyebrow">About Me</p><h2>Sabar Riyanto</h2><p>The web developer behind minaverse. Here I write about the process behind my projects.</p><div class="socials"><a href="https://github.com/minaverse" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a><a href="https://www.linkedin.com/in/sabar-r" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg></a><a href="mailto:sabarr70@gmail.com" aria-label="Email" title="Email"><svg class="mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a></div></div></section>
+</div>
  </div>
 </main>
 <footer>
@@ -479,7 +571,7 @@ footer{margin:22px 0 5px;padding:8px 5px 25px}
 <script>
 "use strict";
 var ARTICLE={"slug":"membangun-tools-web-tanpa-biaya-server-prinsip-zero-cost-yang-saya-pakai","url":"https://blog.minaverse.tech/artikel/membangun-tools-web-tanpa-biaya-server-prinsip-zero-cost-yang-saya-pakai/","title":{"id":"Membangun Tools Web Tanpa Biaya Server: Prinsip Zero-Cost yang Saya Pakai","en":"Building Web Tools With Zero Server Costs: The Principles I Use"},"labels":{"id":{"copied":"Link disalin"},"en":{"copied":"Link copied"}}};
-var I18N={"id":{"navHome":"Beranda","navArticles":"Artikel","navCategories":"Kategori","navAbout":"Tentang","navPortfolio":"Portofolio","backToTop":"Ke atas"},"en":{"navHome":"Home","navArticles":"Articles","navCategories":"Categories","navAbout":"About","navPortfolio":"Portfolio","backToTop":"Back to top"}};
+var I18N={"id":{"navHome":"Beranda","navArticles":"Artikel","navCategories":"Kategori","navAbout":"Tentang","navPortfolio":"Portofolio","backToTop":"Ke atas","searchPh":"Cari artikel…","searchBtn":"Cari"},"en":{"navHome":"Home","navArticles":"Articles","navCategories":"Categories","navAbout":"About","navPortfolio":"Portfolio","backToTop":"Back to top","searchPh":"Search articles…","searchBtn":"Search"}};
 var SUN="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4.2\"/><path d=\"M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19\"/></svg>",MOON="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.5 14.5A8.5 8.5 0 119.5 3.5a7 7 0 0011 11z\"/></svg>";
 var lang='id';
 try{lang=localStorage.getItem('blog-lang')||'en';}catch(e){}
@@ -493,6 +585,7 @@ function applyLang(){
  document.documentElement.lang=lang;
  document.querySelectorAll('[data-lang-block]').forEach(function(el){el.hidden=el.getAttribute('data-lang-block')!==lang});
  document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(I18N[lang][k])el.textContent=I18N[lang][k]});
+ document.querySelectorAll('[data-i18n-ph]').forEach(function(el){var k=el.getAttribute('data-i18n-ph');if(I18N[lang][k])el.placeholder=I18N[lang][k]});
  $('langId').classList.toggle('on',lang==='id');$('langEn').classList.toggle('on',lang==='en');
  $('langId').setAttribute('aria-pressed',lang==='id');$('langEn').setAttribute('aria-pressed',lang==='en');
  document.title=ARTICLE.title[lang]+' — Sabar Riyanto';
@@ -513,6 +606,75 @@ document.querySelectorAll('[data-share="native"]').forEach(function(btn){btn.onc
 }});
 $('burger').onclick=function(){var open=$('mobileMenu').classList.toggle('open');this.setAttribute('aria-expanded',open)};
 $('toTop').onclick=function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})};
+
+/* Comments: local only (localStorage per article); no backend on static hosting */
+var COMMENT_LABELS={id:{like:"Suka",del:"Hapus"},en:{like:"Like",del:"Delete"}};
+function loadComments(){try{return JSON.parse(localStorage.getItem('blog-comments:'+ARTICLE.slug)||'[]')}catch(e){return[]}}
+function saveComments(c){try{localStorage.setItem('blog-comments:'+ARTICLE.slug,JSON.stringify(c))}catch(e){}}
+function escHtml(s){return String(s).replace(/[&<>"']/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
+function renderComments(){
+  var comments=loadComments();
+  document.querySelectorAll('[data-comments-count]').forEach(function(el){el.textContent=comments.length});
+  document.querySelectorAll('[data-comments-empty]').forEach(function(el){el.hidden=comments.length>0});
+  document.querySelectorAll('[data-lang-block]').forEach(function(block){
+    var bl=block.getAttribute('data-lang-block');
+    var list=block.querySelector('[data-comments-list]'); if(!list)return;
+    list.innerHTML=comments.map(function(c){
+      var when=new Date(c.ts).toLocaleDateString(bl==='id'?'id-ID':'en-US',{day:'numeric',month:'long',year:'numeric'});
+      return '<div class="comment-item"><span class="comment-avatar">'+escHtml((c.name||'?').trim().charAt(0).toUpperCase()||'?')+'</span>'
+        +'<div class="comment-main"><div class="comment-meta"><b>'+escHtml(c.name)+'</b><time>'+escHtml(when)+'</time></div>'
+        +'<p class="comment-text">'+escHtml(c.text)+'</p>'
+        +'<div class="comment-actions"><button type="button" data-comment-like="'+c.id+'" class="'+(c.liked?'liked':'')+'">'+COMMENT_LABELS[bl].like+(c.likes?' ('+c.likes+')':'')+'</button>'
+        +'<button type="button" data-comment-delete="'+c.id+'">'+COMMENT_LABELS[bl].del+'</button></div></div></div>';
+    }).join('');
+  });
+}
+document.querySelectorAll('[data-comment-form]').forEach(function(form){
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=form.elements.name.value.trim(),text=form.elements.comment.value.trim();
+    if(!name||!text)return;
+    var comments=loadComments();
+    comments.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:name,text:text,ts:Date.now(),likes:0,liked:false});
+    saveComments(comments); form.reset(); renderComments();
+  });
+});
+document.addEventListener('click',function(e){
+  var like=e.target.closest?e.target.closest('[data-comment-like]'):null;
+  var del=e.target.closest?e.target.closest('[data-comment-delete]'):null;
+  if(!like&&!del)return;
+  var id=(like||del).getAttribute(like?'data-comment-like':'data-comment-delete');
+  var comments=loadComments();
+  if(del){comments=comments.filter(function(c){return c.id!==id})}
+  else{comments.forEach(function(c){if(c.id===id){c.liked=!c.liked;c.likes=Math.max(0,(c.likes||0)+(c.liked?1:-1))}})}
+  saveComments(comments); renderComments();
+});
+renderComments();
+
+/* Header search: same position as homepage; filters article titles locally */
+var SEARCH_ARTICLES=[{"slug": "a-state-afraid-of-its-own-timeline", "title": {"id": "Negara yang Takut Sama Timeline Sendiri", "en": "A State Afraid of Its Own Timeline"}}, {"slug": "belajar-typescript-untuk-react-hal-yang-saya-harap-tahu-lebih-awal", "title": {"id": "Belajar TypeScript untuk React: Hal yang Saya Harap Tahu Lebih Awal", "en": "Learning TypeScript for React: What I Wish I'd Known Earlier"}}, {"slug": "catatan-kerja-data-yang-rapi-mengalahkan-dashboard-yang-cantik", "title": {"id": "Catatan Kerja: Data yang Rapi Mengalahkan Dashboard yang Cantik", "en": "Work Notes: Tidy Data Beats a Pretty Dashboard"}}, {"slug": "di-balik-capitalens-ai-dashboard-keuangan-yang-berjalan-sepenuhnya-di-browser", "title": {"id": "Di Balik CAPITALENS AI: Dashboard Keuangan yang Berjalan Sepenuhnya di Browser", "en": "Behind CAPITALENS AI: A Finance Dashboard That Runs Entirely in the Browser"}}, {"slug": "membaca-hasil-simulasi-dca-tanpa-tertipu-angka-akhir", "title": {"id": "Membaca Hasil Simulasi DCA Tanpa Tertipu Angka Akhir", "en": "Reading DCA Simulation Results Without Being Fooled by the Final Number"}}, {"slug": "membangun-tools-web-tanpa-biaya-server-prinsip-zero-cost-yang-saya-pakai", "title": {"id": "Membangun Tools Web Tanpa Biaya Server: Prinsip Zero-Cost yang Saya Pakai", "en": "Building Web Tools With Zero Server Costs: The Principles I Use"}}, {"slug": "solsafe-cara-saya-membuat-pemeriksa-keamanan-token-solana-yang-jujur", "title": {"id": "SolSafe: Cara Saya Membuat Pemeriksa Keamanan Token Solana yang Jujur", "en": "SolSafe: How I Built an Honest Solana Token Safety Checker"}}, {"slug": "too-rich-for-help-too-poor-for-peace", "title": {"id": "Terlalu Kaya untuk Dibantu, Terlalu Miskin untuk Tenang", "en": "Too Rich for Help, Too Poor for Peace"}}];
+(function(){
+  var form=$('searchForm'),input=$('searchInput'),box=$('searchResults');
+  if(!form||!input||!box)return;
+  function matches(q){q=q.trim().toLowerCase();if(!q)return[];
+    return SEARCH_ARTICLES.filter(function(a){return a.title.id.toLowerCase().indexOf(q)>-1||a.title.en.toLowerCase().indexOf(q)>-1})}
+  function render(){
+    var found=matches(input.value);
+    if(!input.value.trim()){box.classList.remove('open');box.innerHTML='';return}
+    box.innerHTML=found.length?found.map(function(a){return '<a href="../'+a.slug+'/">'+escHtml(a.title[lang])+'</a>'}).join('')
+      :'<p>'+(lang==='id'?'Tidak ada artikel yang cocok.':'No matching articles.')+'</p>';
+    box.classList.add('open');
+  }
+  input.addEventListener('input',render);
+  input.addEventListener('focus',render);
+  document.addEventListener('click',function(e){if(!form.contains(e.target))box.classList.remove('open')});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var found=matches(input.value);
+    location.href=found.length?'../'+found[0].slug+'/':'../../#artikel';
+  });
+})();
+
 applyLang();
 </script>
 </body>
