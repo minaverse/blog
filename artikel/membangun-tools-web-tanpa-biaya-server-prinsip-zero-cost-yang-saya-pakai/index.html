@@ -786,10 +786,11 @@ async function makeStoryFlyer(){
   });
   y+=bh;
  }
- var pill=(lang==='id'?'Baca di blog.minaverse.tech':'Read at blog.minaverse.tech');
- ctx.font='700 36px '+F;var pw=ctx.measureText(pill).width+84,px=(W-pw)/2,py=H-196;
- ctx.fillStyle='#17142b';roundRect(ctx,px,py,pw,84,42);ctx.fill();
- ctx.fillStyle='#ffffff';ctx.textAlign='center';ctx.fillText(pill,W/2,py+55);
+ var pill=(lang==='id'?'Baca di blog.minaverse.tech \u2192':'Read at blog.minaverse.tech \u2192');
+ ctx.font='700 36px '+F;var pw=ctx.measureText(pill).width+84,px=PAD,py=Math.min(y+60,H-196);
+ ctx.fillStyle='rgba(139,92,246,.28)';roundRect(ctx,px,py,pw,88,44);ctx.fill();
+ ctx.strokeStyle='rgba(124,58,237,.35)';ctx.lineWidth=2;roundRect(ctx,px,py,pw,88,44);ctx.stroke();
+ ctx.fillStyle='#5b21b6';ctx.textAlign='left';ctx.fillText(pill,px+42,py+57);
  return new Promise(function(resolve){cv.toBlob(resolve,'image/png')});
 }
 document.querySelectorAll('[data-share="ig"]').forEach(function(btn){btn.onclick=async function(){
