@@ -134,7 +134,7 @@ section{margin-top:26px}
 .article-row p{color:var(--muted);font-size:.94rem;line-height:1.65;max-width:68ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cat-badge{display:inline-block;background:rgba(15,14,38,.78);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 13px;border-radius:999px;backdrop-filter:blur(6px)}
 .cover{position:relative}
-.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}.cover img,.more-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 /* Card-only parts (desktop home); hidden in the compact mobile rows */
 .card-cover,.read-more{display:none}
 .empty{text-align:center;padding:52px 20px;color:var(--muted);border-bottom:1px solid var(--line)}
@@ -549,7 +549,7 @@ var I18N = {
 
 var ARTICLES = [
 {
-  id:"middle-class", cat:"ekonomi", date:"2026-12-16", read:7,
+  id:"middle-class", cover:"/assets/cover-too-rich-for-help-too-poor-for-peace.webp", cat:"ekonomi", date:"2026-12-16", read:7,
   palette:["#f59e0b", "#e11d48", "#8b5cf6"], pattern:"squeeze",
   tags:["Kelas Menengah", "Middle Class", "Pajak", "Biaya Hidup", "Ekonomi Indonesia"],
   title:{id:"Terlalu Kaya untuk Dibantu, Terlalu Miskin untuk Tenang",
@@ -562,7 +562,7 @@ var ARTICLES = [
   }
 },
 {
-  id:"ruu-penyiaran-takedown", cat:"politik", date:"2026-12-16", read:6,
+  id:"ruu-penyiaran-takedown", cover:"/assets/cover-a-state-afraid-of-its-own-timeline.webp", cat:"politik", date:"2026-12-16", read:6,
   palette:["#e11d48", "#8b5cf6", "#5b8cff"], pattern:"signal",
   tags:["RUU Penyiaran", "Komdigi", "Kebebasan Pers", "Takedown"],
   title:{id:"Negara yang Takut Sama Timeline Sendiri",
@@ -805,6 +805,7 @@ function fmtDate(iso){
 
 /* Abstract gradient cover art, one pattern per article */
 function coverSVG(a, uid){
+  if (a.cover) return '<img src="' + a.cover + '" alt="' + esc(a.title[lang]) + '" loading="lazy">';
   var p = a.palette, g = "g" + uid;
   var base = '<defs><linearGradient id="' + g + '" x1="0" y1="0" x2="1" y2="1">' +
     '<stop offset="0" stop-color="' + p[0] + '"/><stop offset=".55" stop-color="' + p[1] +
