@@ -189,6 +189,8 @@ footer .to-top:hover{color:var(--ink)}
 .byline span{color:var(--faint);font-size:.85rem;font-weight:600}
 .article .cover{border-radius:20px;min-height:190px;margin-bottom:34px;overflow:hidden}
 .prose{font-size:1.06rem;line-height:1.85}
+.prose a,.spec-box a{color:var(--link);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--link) 45%,transparent);transition:color .2s,text-decoration-color .2s}
+.prose a:hover,.prose a:focus-visible,.spec-box a:hover,.spec-box a:focus-visible{color:var(--link-hover);text-decoration-color:currentColor}
 .prose p{margin-bottom:1.35em}
 .prose p,.prose blockquote{text-align:justify}
 .prose .viz p,.prose .viz figcaption{text-align:left}
