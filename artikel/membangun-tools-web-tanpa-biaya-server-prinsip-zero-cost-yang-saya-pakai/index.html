@@ -680,8 +680,10 @@ async function makeStoryFlyer(){
  var F='Helvetica, Arial, sans-serif';
  var y=150;
  if(cover){
-  var ph=560;ctx.save();roundRect(ctx,PAD,y,CW,ph,36);ctx.clip();
-  var scale=Math.max(CW/cover.naturalWidth,ph/cover.naturalHeight);
+  var ph=Math.round(Math.min(640,Math.max(380,CW*cover.naturalHeight/cover.naturalWidth)));
+  ctx.save();roundRect(ctx,PAD,y,CW,ph,36);ctx.clip();
+  ctx.fillStyle='#ffffff';ctx.fillRect(PAD,y,CW,ph);
+  var scale=Math.min(CW/cover.naturalWidth,ph/cover.naturalHeight);
   var dw=cover.naturalWidth*scale,dh=cover.naturalHeight*scale;
   ctx.drawImage(cover,PAD+(CW-dw)/2,y+(ph-dh)/2,dw,dh);ctx.restore();
   ctx.strokeStyle='rgba(23,20,43,.10)';ctx.lineWidth=2;roundRect(ctx,PAD,y,CW,ph,36);ctx.stroke();
